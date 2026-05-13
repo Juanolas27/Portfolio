@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark" data-lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>David Barriuso — Backend Developer</title>
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --accent: #4f8ef7;
+      --accent-glow: #4f8ef740;
+      --radius: 12px;
+      --transition: 0.3s ease;
+    }
+    [data-theme="dark"] {
+      --bg:        #0d1117;
+      --bg-card:   #161b22;
+      --bg-tag:    #21262d;
+      --border:    #30363d;
+      --text:      #e6edf3;
+      --text-muted:#8b949e;
+      --nav-bg:    #0d1117cc;
+    }
+    [data-theme="light"] {
+      --bg:        #f6f8fa;
+      --bg-card:   #ffffff;
+      --bg-tag:    #eaeef2;
+      --border:    #d0d7de;
+      --text:      #1f2328;
+      --text-muted:#57606a;
+      --nav-bg:    #f6f8facc;
+    }
+
+    /* ─── RESET ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background var(--transition), color var(--transition);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { display: block; }
+
+    /* ─── NAVBAR ─────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem;
+      height: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background var(--transition);
+    }
+    .nav-brand {
+      font-weight: 700; font-size: 1rem; color: var(--text); letter-spacing: .5px;
+    }
+    .nav-brand span { color: var(--accent); }
+    .nav-right { display: flex; align-items: center; gap: .75rem; }
+    .nav-links { display: flex; gap: 1.25rem; list-style: none; }
+    .nav-links a {
+      font-size: .85rem; font-weight: 500; color: var(--text-muted);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .toggle-btn {
+      background: var(--bg-tag);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      cursor: pointer;
+      padding: 4px 10px;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .toggle-btn:hover { color: var(--text); border-color: var(--accent); }
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 6rem 1.5rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: .35;
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent);
+    }
+    .hero-content { position: relative; max-width: 680px; }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: .75rem; font-weight: 600;
+      padding: 4px 14px; border-radius: 20px;
+      margin-bottom: 1.5rem;
+      background: var(--accent-glow);
+      letter-spacing: .5px;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 800; line-height: 1.1;
+      margin-bottom: .75rem;
+    }
+    h1 span { color: var(--accent); }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--text-muted);
+      margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto;
+    }
+    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .65rem 1.4rem; border-radius: 8px;
+      font-size: .9rem; font-weight: 600;
+      cursor: pointer; transition: all var(--transition);
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+    }
+    .btn-primary:hover { opacity: .85; text-decoration: none; }
+    .btn-outline {
+      background: transparent; border-color: var(--border); color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+    /* ─── SECTIONS ───────────────────────────────────────── */
+    section { padding: 5rem 1.5rem; max-width: 900px; margin: 0 auto; }
+    .section-label {
+      font-size: .75rem; font-weight: 700; letter-spacing: 1.5px;
+      color: var(--accent); text-transform: uppercase; margin-bottom: .5rem;
+    }
+    h2 {
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 700; margin-bottom: 2.5rem;
+    }
+
+    /* ─── SKILLS ─────────────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .skill-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .skill-card h3 {
+      font-size: .8rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: .75rem;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .tag {
+      background: var(--bg-tag); color: var(--text-muted);
+      font-size: .78rem; font-weight: 500;
+      padding: 3px 10px; border-radius: 20px;
+      border: 1px solid var(--border);
+      transition: all var(--transition);
+    }
+    .tag:hover { border-color: var(--accent); color: var(--text); }
+
+    /* ─── EXPERIENCE ─────────────────────────────────────── */
+    .timeline { display: flex; flex-direction: column; gap: 1.5rem; }
+    .timeline-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      position: relative;
+      transition: border-color var(--transition);
+    }
+    .timeline-item:hover { border-color: var(--accent); }
+    .timeline-item::before {
+      content: '';
+      position: absolute; left: -1px; top: 1.5rem; bottom: 1.5rem;
+      width: 3px; background: var(--accent); border-radius: 4px;
+    }
+    .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+    .timeline-title { font-size: 1.05rem; font-weight: 700; }
+    .timeline-company { color: var(--accent); font-weight: 600; }
+    .timeline-date {
+      font-size: .8rem; color: var(--text-muted);
+      background: var(--bg-tag); padding: 3px 10px; border-radius: 20px;
+      border: 1px solid var(--border); white-space: nowrap;
+    }
+    .timeline-list { list-style: none; margin-top: .75rem; }
+    .timeline-list li {
+      font-size: .9rem; color: var(--text-muted);
+      padding: .25rem 0 .25rem 1rem;
+      position: relative;
+    }
+    .timeline-list li::before {
+      content: '▸'; position: absolute; left: 0; color: var(--accent);
+    }
+
+    /* ─── PROJECTS ───────────────────────────────────────── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex; flex-direction: column; gap: .75rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .project-icon {
+      font-size: 1.6rem; width: 48px; height: 48px;
+      background: var(--bg-tag); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border);
+    }
+    .project-card h3 { font-size: 1rem; font-weight: 700; }
+    .project-card p { font-size: .875rem; color: var(--text-muted); flex: 1; }
+    .project-footer { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .25rem; }
+
+    /* ─── CONTACT ────────────────────────────────────────── */
+    #contact {
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 900px;
+    }
+    #contact h2 { margin-bottom: 1rem; }
+    .contact-sub { color: var(--text-muted); margin-bottom: 2rem; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    footer {
+      text-align: center; padding: 2rem 1rem;
+      font-size: .8rem; color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ─── SCROLLBAR ──────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    /* ─── MODAL ──────────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: #00000088;
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.5rem;
+      opacity: 0; pointer-events: none;
+      transition: opacity var(--transition);
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 620px; width: 100%;
+      max-height: 90vh; overflow-y: auto;
+      padding: 2rem;
+      transform: translateY(24px) scale(.97);
+      transition: transform var(--transition);
+      position: relative;
+    }
+    .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      background: var(--bg-tag); border: 1px solid var(--border);
+      border-radius: 8px; cursor: pointer;
+      color: var(--text-muted); font-size: 1rem;
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+    .modal-close:hover { border-color: var(--accent); color: var(--text); }
+    .modal-icon {
+      font-size: 2rem; width: 56px; height: 56px;
+      background: var(--bg-tag); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border); margin-bottom: 1rem;
+    }
+    .modal h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: .5rem; }
+    .modal-meta { font-size: .8rem; color: var(--text-muted); margin-bottom: 1.25rem; }
+    .modal-section { margin-bottom: 1.25rem; }
+    .modal-section h4 {
+      font-size: .75rem; font-weight: 700; letter-spacing: 1.2px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: .5rem;
+    }
+    .modal-section p, .modal-section li { font-size: .9rem; color: var(--text-muted); line-height: 1.7; }
+    .modal-section ul { list-style: none; }
+    .modal-section ul li { padding: .2rem 0 .2rem 1rem; position: relative; }
+    .modal-section ul li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); }
+    .modal-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .modal-links { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .project-card { cursor: pointer; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══════════════════════════════════════════ -->
+<nav>
+  <span class="nav-brand">David<span>.</span></span>
+  <ul class="nav-links">
+    <li><a href="#about"   data-i18n="nav_skills"></a></li>
+    <li><a href="#experience" data-i18n="nav_exp"></a></li>
+    <li><a href="#projects" data-i18n="nav_projects"></a></li>
+    <li><a href="#contact" data-i18n="nav_contact"></a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="toggle-btn" id="langToggle">EN</button>
+    <button class="toggle-btn" id="themeToggle">☀️</button>
+  </div>
+</nav>
+
+<!-- ═══ HERO ══════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge" data-i18n="hero_badge"></div>
+    <h1 data-i18n-html="hero_title"></h1>
+    <p class="hero-sub" data-i18n="hero_sub"></p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-primary" data-i18n="hero_cta1"></a>
+      <a href="#projects" class="btn btn-outline" data-i18n="hero_cta2"></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SKILLS ════════════════════════════════════════════ -->
+<section id="about">
+  <p class="section-label" data-i18n="skills_label"></p>
+  <h2 data-i18n="skills_title"></h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h3 data-i18n="sk_lang"></h3>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">SQL</span>
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3 data-i18n="sk_fw"></h3>
+      <div class="tags">
+        <span class="tag">Flask</span>
+        <span class="tag">Express.js</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3 data-i18n="sk_db"></h3>
+      <div class="tags">
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">MySQL</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3 data-i18n="sk_tools"></h3>
+      <div class="tags">
+        <span class="tag">Git</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Linux</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">JSON</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3 data-i18n="sk_other"></h3>
+      <div class="tags">
+        <span class="tag" data-i18n="sk_payment"></span>
+        <span class="tag" data-i18n="sk_drivers"></span>
+        <span class="tag" data-i18n="sk_hw"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ════════════════════════════════════════ -->
+<section id="experience">
+  <p class="section-label" data-i18n="exp_label"></p>
+  <h2 data-i18n="exp_title"></h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-header">
+        <div>
+          <div class="timeline-title" data-i18n="exp1_role"></div>
+          <div class="timeline-company">Cozeta</div>
+        </div>
+        <span class="timeline-date" data-i18n="exp1_date"></span>
+      </div>
+      <ul class="timeline-list">
+        <li data-i18n="exp1_b1"></li>
+        <li data-i18n="exp1_b2"></li>
+        <li data-i18n="exp1_b3"></li>
+        <li data-i18n="exp1_b4"></li>
+        <li data-i18n="exp1_b5"></li>
+        <li data-i18n="exp1_b6"></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ══════════════════════════════════════════ -->
+<section id="projects">
+  <p class="section-label" data-i18n="proj_label"></p>
+  <h2 data-i18n="proj_title"></h2>
+  <div class="projects-grid">
+
+    <div class="project-card" data-project="payway">
+      <div class="project-icon">⛽</div>
+      <h3>PayWay</h3>
+      <p data-i18n="proj1_desc"></p>
+      <div class="project-footer">
+        <span class="tag">Python</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">REST API</span>
+        <span class="tag">Hardware</span>
+      </div>
+    </div>
+
+    <div class="project-card" data-project="albion">
+      <div class="project-icon">📊</div>
+      <h3>Albion Market Tool</h3>
+      <p data-i18n="proj2_desc"></p>
+      <div class="project-footer">
+        <span class="tag">Python</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">UDP/Sockets</span>
+        <span class="tag">Docker</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══════════════════════════════════════════ -->
+<section id="contact">
+  <p class="section-label" data-i18n="contact_label"></p>
+  <h2 data-i18n="contact_title"></h2>
+  <p class="contact-sub" data-i18n="contact_sub"></p>
+  <div class="contact-links">
+    <a href="mailto:davidbarriuso01@gmail.com" class="btn btn-primary">
+      ✉️ davidbarriuso01@gmail.com
+    </a>
+    <a href="https://github.com/Juanolas27" target="_blank" class="btn btn-outline">
+      ⌨️ GitHub
+    </a>
+    <a href="https://www.linkedin.com/in/david-barriuso-rozal%C3%A9n-b80a84298/" target="_blank" class="btn btn-outline">
+      💼 LinkedIn
+    </a>
+  </div>
+</section>
+
+<!-- ═══ MODAL ═════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-icon" id="modalIcon"></div>
+    <h3 id="modalTitle"></h3>
+    <p class="modal-meta" id="modalMeta"></p>
+    <div class="modal-section">
+      <h4 id="modalDescLabel"></h4>
+      <p id="modalDesc"></p>
+    </div>
+    <div class="modal-section">
+      <h4 id="modalRoleLabel"></h4>
+      <p id="modalRole"></p>
+    </div>
+    <div class="modal-section">
+      <h4 id="modalHighLabel"></h4>
+      <ul id="modalHighlights"></ul>
+    </div>
+    <div class="modal-section">
+      <h4 id="modalTechLabel"></h4>
+      <div class="modal-tags" id="modalTags"></div>
+    </div>
+    <div class="modal-links" id="modalLinks"></div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════ -->
+<footer>
+  <span data-i18n="footer_text"></span>
+</footer>
+
+<!-- ═══ I18N + THEME ══════════════════════════════════════ -->
+<script>
+const i18n = {
+  es: {
+    nav_skills:   "Habilidades",
+    nav_exp:      "Experiencia",
+    nav_projects: "Proyectos",
+    nav_contact:  "Contacto",
+    hero_badge:   "Disponible para nuevas oportunidades",
+    hero_title:   "Hola, soy <span>David Barriuso</span>",
+    hero_sub:     "Desarrollador Backend Python · Valencia, España · Especializado en sistemas de pago e integración hardware-software.",
+    hero_cta1:    "Contactar",
+    hero_cta2:    "Ver proyectos",
+    skills_label: "Stack técnico",
+    skills_title: "Habilidades",
+    sk_lang:      "Lenguajes",
+    sk_fw:        "Frameworks",
+    sk_db:        "Bases de datos",
+    sk_tools:     "Herramientas",
+    sk_other:     "Especialidades",
+    sk_payment:   "Pasarelas de pago",
+    sk_drivers:   "Drivers de dispositivos",
+    sk_hw:        "Integración HW/SW",
+    exp_label:    "Trayectoria",
+    exp_title:    "Experiencia laboral",
+    exp1_role:    "Desarrollador Backend Python",
+    exp1_date:    "Sep 2024 – Actualidad · Valencia",
+    exp1_b1:      "Desarrollo de drivers para dispositivos electrónicos en sistemas de pago.",
+    exp1_b2:      "Implementación e integración de pasarelas de pago en PayWay.",
+    exp1_b3:      "Puesta en marcha de estaciones de servicio (gasolineras).",
+    exp1_b4:      "Desarrollo de servicios backend con Python.",
+    exp1_b5:      "Mantenimiento de sistemas con bases de datos PostgreSQL.",
+    exp1_b6:      "Colaboración entre equipos de hardware y software.",
+    proj_label:   "Trabajo destacado",
+    proj_title:   "Proyectos",
+    proj1_desc:   "Sistema de pago para estaciones de servicio. Integración de hardware de cobro automático, drivers de dispositivos y pasarelas de pago. Rol: backend, integración y soporte técnico.",
+    proj2_desc:   "Herramienta de captura de tráfico UDP (Photon) para analizar datos del mercado de Albion Online en 8 ciudades, almacenando la información en PostgreSQL en tiempo real.",
+    contact_label:"Conectemos",
+    contact_title:"¿Hablamos?",
+    contact_sub:  "Abierto a nuevas oportunidades, colaboraciones o simplemente charlar de tecnología.",
+    footer_text:  "Diseñado y construido por David Barriuso · 2025",
+  },
+  en: {
+    nav_skills:   "Skills",
+    nav_exp:      "Experience",
+    nav_projects: "Projects",
+    nav_contact:  "Contact",
+    hero_badge:   "Open to new opportunities",
+    hero_title:   "Hi, I'm <span>David Barriuso</span>",
+    hero_sub:     "Python Backend Developer · Valencia, Spain · Specialized in payment systems and hardware-software integration.",
+    hero_cta1:    "Get in touch",
+    hero_cta2:    "View projects",
+    skills_label: "Tech stack",
+    skills_title: "Skills",
+    sk_lang:      "Languages",
+    sk_fw:        "Frameworks",
+    sk_db:        "Databases",
+    sk_tools:     "Tools",
+    sk_other:     "Specialties",
+    sk_payment:   "Payment gateways",
+    sk_drivers:   "Device drivers",
+    sk_hw:        "HW/SW integration",
+    exp_label:    "Career",
+    exp_title:    "Work experience",
+    exp1_role:    "Python Backend Developer",
+    exp1_date:    "Sep 2024 – Present · Valencia",
+    exp1_b1:      "Developed drivers for electronic devices in payment systems.",
+    exp1_b2:      "Implemented and integrated payment gateways in PayWay.",
+    exp1_b3:      "On-site deployment and commissioning of fuel stations.",
+    exp1_b4:      "Built backend services with Python.",
+    exp1_b5:      "Maintained systems connected to PostgreSQL databases.",
+    exp1_b6:      "Bridged hardware and software teams to ensure reliable communication.",
+    proj_label:   "Featured work",
+    proj_title:   "Projects",
+    proj1_desc:   "Payment system for fuel stations. Integrates automatic billing hardware, device drivers, and payment gateways. Role: backend development, integration, and on-site technical support.",
+    proj2_desc:   "UDP traffic capture tool (Photon protocol) to analyse Albion Online market data across 8 cities, storing real-time results in PostgreSQL.",
+    contact_label:"Let's connect",
+    contact_title:"Get in touch",
+    contact_sub:  "Open to new opportunities, collaborations, or just a chat about tech.",
+    footer_text:  "Designed & built by David Barriuso · 2025",
+  }
+};
+
+let currentLang = 'es';
+
+function applyLang(lang) {
+  const dict = i18n[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.getAttribute('data-i18n-html');
+    if (dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+  document.documentElement.setAttribute('lang', lang);
+  document.getElementById('langToggle').textContent = lang === 'es' ? 'EN' : 'ES';
+  currentLang = lang;
+}
+
+document.getElementById('langToggle').addEventListener('click', () => {
+  applyLang(currentLang === 'es' ? 'en' : 'es');
+});
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeToggle').textContent = isDark ? '🌙' : '☀️';
+});
+
+// Init
+applyLang('es');
+
+// ─── MODAL ───────────────────────────────────────────────
+const projects = {
+  payway: {
+    icon: '⛽',
+    es: {
+      title: 'PayWay',
+      meta: 'Cozeta · 2024 – Actualidad · Valencia, España',
+      descLabel: 'Descripción',
+      desc: 'Sistema integral de pago para estaciones de servicio (gasolineras). Combina hardware de cobro automático con software backend para gestionar transacciones en tiempo real.',
+      roleLabel: 'Mi rol',
+      role: 'Desarrollo backend, integración de pasarelas de pago, mantenimiento de drivers de dispositivos y soporte técnico en implantaciones in-situ.',
+      highLabel: 'Puntos destacados',
+      highlights: [
+        'Desarrollo de drivers para dispositivos electrónicos de pago.',
+        'Integración con múltiples pasarelas de pago.',
+        'Puesta en marcha en estaciones de servicio reales.',
+        'Comunicación fiable entre hardware y servicios backend.',
+        'Mantenimiento de bases de datos PostgreSQL en producción.',
+        'Device binding: validación del número de serie del pin pad contra archivo de configuración al arranque — si no coincide, el servicio bloquea todas las peticiones y el dispositivo queda inoperativo sin notificación previa.',
+        'Control de alta de dispositivos: solo los terminales adquiridos a través de Cozeta pueden ser registrados y operar en el sistema.',
+      ],
+      tags: ['Python', 'PostgreSQL', 'Flask', 'REST API', 'Docker', 'Linux', 'Hardware', 'Device Binding', 'Blue Team'],
+      links: [],
+    },
+    en: {
+      title: 'PayWay',
+      meta: 'Cozeta · 2024 – Present · Valencia, Spain',
+      descLabel: 'Description',
+      desc: 'End-to-end payment system for fuel stations. Combines automatic billing hardware with backend software to manage transactions in real time.',
+      roleLabel: 'My role',
+      role: 'Backend development, payment gateway integration, device driver maintenance, and on-site technical support during deployments.',
+      highLabel: 'Highlights',
+      highlights: [
+        'Built drivers for electronic payment devices.',
+        'Integrated multiple payment gateways.',
+        'On-site commissioning at live fuel stations.',
+        'Reliable hardware-to-backend communication.',
+        'PostgreSQL database maintenance in production.',
+        'Device binding: pin pad serial number is validated against a config file at startup — if it does not match, all requests are silently blocked and the device becomes inoperable until authorised.',
+        'Device onboarding control: only terminals purchased through Cozeta can be registered and operate within the system.',
+      ],
+      tags: ['Python', 'PostgreSQL', 'Flask', 'REST API', 'Docker', 'Linux', 'Hardware', 'Device Binding', 'Blue Team'],
+      links: [],
+    },
+  },
+  albion: {
+    icon: '📊',
+    es: {
+      title: 'Albion Market Tool',
+      meta: 'Proyecto personal · 2024',
+      descLabel: 'Descripción',
+      desc: 'Herramienta de captura y análisis de datos de mercado del juego Albion Online. Intercepta tráfico UDP usando el protocolo Photon y almacena los datos de las 8 ciudades principales en PostgreSQL para su análisis posterior.',
+      roleLabel: 'Mi rol',
+      role: 'Diseño e implementación completa: captura de paquetes, decodificación del protocolo Photon, modelado de base de datos y pipeline de ingesta en tiempo real.',
+      highLabel: 'Puntos destacados',
+      highlights: [
+        'Captura de tráfico UDP (protocolo Photon) en tiempo real.',
+        'Cobertura de 8 ciudades del juego simultáneamente.',
+        'Almacenamiento estructurado en PostgreSQL.',
+        'Pipeline de procesamiento de datos eficiente.',
+        'Arquitectura dockerizada para fácil despliegue.',
+      ],
+      tags: ['Python', 'PostgreSQL', 'UDP/Sockets', 'Photon Protocol', 'Docker', 'Linux'],
+      links: [{ label: 'Ver en GitHub', url: 'https://github.com/Juanolas27' }],
+    },
+    en: {
+      title: 'Albion Market Tool',
+      meta: 'Personal project · 2024',
+      descLabel: 'Description',
+      desc: 'Market data capture and analysis tool for the game Albion Online. Intercepts UDP traffic using the Photon protocol and stores data from 8 major cities in PostgreSQL for further analysis.',
+      roleLabel: 'My role',
+      role: 'Full design and implementation: packet capture, Photon protocol decoding, database modelling, and real-time ingestion pipeline.',
+      highLabel: 'Highlights',
+      highlights: [
+        'Real-time UDP traffic capture (Photon protocol).',
+        'Covers 8 in-game cities simultaneously.',
+        'Structured storage in PostgreSQL.',
+        'Efficient data processing pipeline.',
+        'Dockerised architecture for easy deployment.',
+      ],
+      tags: ['Python', 'PostgreSQL', 'UDP/Sockets', 'Photon Protocol', 'Docker', 'Linux'],
+      links: [{ label: 'View on GitHub', url: 'https://github.com/Juanolas27' }],
+    },
+  },
+};
+
+const overlay  = document.getElementById('modalOverlay');
+const btnClose = document.getElementById('modalClose');
+
+function openModal(projectKey) {
+  const p    = projects[projectKey];
+  const data = p[currentLang] || p['es'];
+
+  document.getElementById('modalIcon').textContent      = p.icon;
+  document.getElementById('modalTitle').textContent     = data.title;
+  document.getElementById('modalMeta').textContent      = data.meta;
+  document.getElementById('modalDescLabel').textContent = data.descLabel;
+  document.getElementById('modalDesc').textContent      = data.desc;
+  document.getElementById('modalRoleLabel').textContent = data.roleLabel;
+  document.getElementById('modalRole').textContent      = data.role;
+  document.getElementById('modalHighLabel').textContent = data.highLabel;
+
+  const ul = document.getElementById('modalHighlights');
+  ul.innerHTML = data.highlights.map(h => `<li>${h}</li>`).join('');
+
+  document.getElementById('modalTechLabel').textContent = currentLang === 'es' ? 'Tecnologías' : 'Tech stack';
+  const tagsEl = document.getElementById('modalTags');
+  tagsEl.innerHTML = data.tags.map(t => `<span class="tag">${t}</span>`).join('');
+
+  const linksEl = document.getElementById('modalLinks');
+  linksEl.innerHTML = data.links.map(l =>
+    `<a href="${l.url}" target="_blank" class="btn btn-outline">${l.label}</a>`
+  ).join('');
+
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('[data-project]').forEach(card => {
+  card.addEventListener('click', () => openModal(card.dataset.project));
+});
+
+btnClose.addEventListener('click', closeModal);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
