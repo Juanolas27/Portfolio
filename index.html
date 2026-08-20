@@ -211,6 +211,92 @@
       content: '▸'; position: absolute; left: 0; color: var(--accent);
     }
 
+    /* ─── PERFIL PROFESIONAL ─────────────────────────────── */
+    .profile-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      transition: border-color var(--transition);
+    }
+    .profile-card:hover { border-color: var(--accent); }
+    .profile-text { font-size: .95rem; color: var(--text-muted); }
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem; padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-value {
+      font-size: 1.45rem; font-weight: 800; line-height: 1.2;
+      color: var(--accent);
+    }
+    .stat-label {
+      font-size: .72rem; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--text-muted); margin-top: .15rem;
+    }
+
+    /* ─── EXPERIENCIA: EXTRAS ────────────────────────────── */
+    .badge-lead {
+      display: inline-block;
+      font-size: .68rem; font-weight: 700; letter-spacing: .6px;
+      text-transform: uppercase; color: var(--accent);
+      background: var(--accent-glow);
+      border: 1px solid var(--accent);
+      border-radius: 20px; padding: 2px 9px;
+      margin-top: .35rem;
+    }
+    .timeline-date.is-current::before {
+      content: ''; display: inline-block;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #3fb950; margin-right: 7px; vertical-align: middle;
+      box-shadow: 0 0 0 0 rgba(63,185,80,.6);
+      animation: pulse-dot 2.4s infinite;
+    }
+    @keyframes pulse-dot {
+      70%  { box-shadow: 0 0 0 7px rgba(63,185,80,0); }
+      100% { box-shadow: 0 0 0 0 rgba(63,185,80,0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .timeline-date.is-current::before { animation: none; }
+    }
+    .timeline-list li.is-lead { color: var(--text); font-weight: 600; }
+    .timeline-list li.is-lead::before { content: '★'; }
+    .timeline-tags {
+      display: flex; flex-wrap: wrap; gap: .4rem;
+      margin-top: 1.25rem; padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ─── FORMACIÓN E IDIOMAS ────────────────────────────── */
+    .extra-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem; margin-top: 1.5rem;
+    }
+    .extra-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+    .extra-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .extra-card h3 {
+      font-size: .78rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: .9rem;
+    }
+    .extra-title { font-size: .95rem; font-weight: 600; }
+    .extra-meta { font-size: .82rem; color: var(--text-muted); margin-top: .15rem; }
+    .lang-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 1rem; font-size: .9rem; padding: .3rem 0;
+    }
+    .lang-row + .lang-row { border-top: 1px dashed var(--border); }
+    .lang-level { font-size: .82rem; color: var(--text-muted); }
+
     /* ─── PROJECTS ───────────────────────────────────────── */
     .projects-grid {
       display: grid;
@@ -407,23 +493,74 @@
 <section id="experience">
   <p class="section-label" data-i18n="exp_label"></p>
   <h2 data-i18n="exp_title"></h2>
+
+  <!-- Perfil profesional -->
+  <div class="profile-card">
+    <p class="profile-text" data-i18n="profile_text"></p>
+    <div class="profile-stats">
+      <div>
+        <div class="stat-value" data-i18n="stat1_v"></div>
+        <div class="stat-label" data-i18n="stat1_l"></div>
+      </div>
+      <div>
+        <div class="stat-value" data-i18n="stat2_v"></div>
+        <div class="stat-label" data-i18n="stat2_l"></div>
+      </div>
+      <div>
+        <div class="stat-value" data-i18n="stat3_v"></div>
+        <div class="stat-label" data-i18n="stat3_l"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
   <div class="timeline">
     <div class="timeline-item">
       <div class="timeline-header">
         <div>
           <div class="timeline-title" data-i18n="exp1_role"></div>
           <div class="timeline-company">Cozeta</div>
+          <span class="badge-lead" data-i18n="exp1_badge"></span>
         </div>
-        <span class="timeline-date" data-i18n="exp1_date"></span>
+        <span class="timeline-date is-current" data-i18n="exp1_date"></span>
       </div>
       <ul class="timeline-list">
-        <li data-i18n="exp1_b1"></li>
+        <li class="is-lead" data-i18n="exp1_b1"></li>
         <li data-i18n="exp1_b2"></li>
         <li data-i18n="exp1_b3"></li>
         <li data-i18n="exp1_b4"></li>
         <li data-i18n="exp1_b5"></li>
         <li data-i18n="exp1_b6"></li>
       </ul>
+      <div class="timeline-tags">
+        <span class="tag">Python</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Linux</span>
+        <span class="tag">TPV / Pin Pad</span>
+        <span class="tag" data-i18n="tag_gateways"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formación e idiomas -->
+  <div class="extra-grid">
+    <div class="extra-card">
+      <h3 data-i18n="edu_title"></h3>
+      <div class="extra-title" data-i18n="edu1_name"></div>
+      <div class="extra-meta" data-i18n="edu1_meta"></div>
+    </div>
+    <div class="extra-card">
+      <h3 data-i18n="lang_title"></h3>
+      <div class="lang-row">
+        <span data-i18n="lang_es"></span>
+        <span class="lang-level" data-i18n="lang_es_lvl"></span>
+      </div>
+      <div class="lang-row">
+        <span data-i18n="lang_en"></span>
+        <span class="lang-level" data-i18n="lang_en_lvl"></span>
+      </div>
     </div>
   </div>
 </section>
@@ -469,9 +606,6 @@
   <div class="contact-links">
     <a href="mailto:davidbarriuso01@gmail.com" class="btn btn-primary">
       ✉️ davidbarriuso01@gmail.com
-    </a>
-    <a href="https://github.com/Juanolas27" target="_blank" class="btn btn-outline">
-      ⌨️ GitHub
     </a>
     <a href="https://www.linkedin.com/in/david-barriuso-rozal%C3%A9n-b80a84298/" target="_blank" class="btn btn-outline">
       💼 LinkedIn
@@ -535,15 +669,32 @@ const i18n = {
     sk_drivers:   "Drivers de dispositivos",
     sk_hw:        "Integración HW/SW",
     exp_label:    "Trayectoria",
-    exp_title:    "Experiencia laboral",
+    exp_title:    "Experiencia profesional",
+    profile_text: "Desarrollador Backend Python con 2 años de experiencia construyendo soluciones de pago electrónico en producción. Especializado en integración hardware-software para terminales de cobro y desarrollo de drivers para estaciones de servicio. Actualmente soy responsable técnico del sistema, con un equipo a mi cargo, revisando el código y decidiendo el enfoque a seguir en cada desarrollo. Combino Python y PostgreSQL con trabajo de campo en implantaciones reales, lo que me permite resolver incidencias de principio a fin.",
+    stat1_v:      "2 años",
+    stat1_l:      "Backend en producción",
+    stat2_v:      "1 año",
+    stat2_l:      "Como responsable técnico",
+    stat3_v:      "On-site",
+    stat3_l:      "Implantaciones en cliente",
     exp1_role:    "Desarrollador Backend Python",
+    exp1_badge:   "Responsable técnico",
     exp1_date:    "Sep 2024 – Actualidad · Valencia",
-    exp1_b1:      "Desarrollo de drivers para dispositivos electrónicos en sistemas de pago.",
-    exp1_b2:      "Implementación e integración de pasarelas de pago en PayWay.",
-    exp1_b3:      "Puesta en marcha de estaciones de servicio (gasolineras).",
-    exp1_b4:      "Desarrollo de servicios backend con Python.",
-    exp1_b5:      "Mantenimiento de sistemas con bases de datos PostgreSQL.",
-    exp1_b6:      "Colaboración entre equipos de hardware y software.",
+    exp1_b1:      "Responsable técnico del sistema desde hace un año, con un equipo a mi cargo: reviso el código y decido el enfoque y la arquitectura a seguir en cada desarrollo.",
+    exp1_b2:      "Diseño y desarrollo de drivers en Python para dispositivos de cobro electrónico (TPV, lectores de tarjeta, surtidores) integrados en el sistema PayWay.",
+    exp1_b3:      "Integración de pasarelas de pago bancarias, gestionando protocolos de comunicación y casos de error en transacciones reales.",
+    exp1_b4:      "Despliegue e implantación de PayWay en estaciones de servicio, asegurando la puesta en marcha y la resolución de incidencias on-site.",
+    exp1_b5:      "Modelado y mantenimiento de bases de datos PostgreSQL para trazabilidad de transacciones y configuración de hardware.",
+    exp1_b6:      "Colaboración directa con equipos de hardware y soporte técnico para garantizar la comunicación fiable entre dispositivos físicos y backend.",
+    tag_gateways: "Pasarelas de pago",
+    edu_title:    "Formación académica",
+    edu1_name:    "Grado Superior en Desarrollo de Aplicaciones Web (DAW)",
+    edu1_meta:    "Finalizado en 2024",
+    lang_title:   "Idiomas",
+    lang_es:      "Español",
+    lang_es_lvl:  "Nativo",
+    lang_en:      "Inglés",
+    lang_en_lvl:  "Conversacional (B1/B2)",
     proj_label:   "Trabajo destacado",
     proj_title:   "Proyectos",
     proj1_desc:   "Sistema de pago para estaciones de servicio. Integración de hardware de cobro automático, drivers de dispositivos y pasarelas de pago. Rol: backend, integración y soporte técnico.",
@@ -574,15 +725,32 @@ const i18n = {
     sk_drivers:   "Device drivers",
     sk_hw:        "HW/SW integration",
     exp_label:    "Career",
-    exp_title:    "Work experience",
+    exp_title:    "Professional experience",
+    profile_text: "Python Backend Developer with 2 years of experience building electronic payment solutions in production. Specialised in hardware-software integration for payment terminals and driver development for fuel stations. I am currently the technical lead of the system, with a team reporting to me, reviewing the code and deciding the approach for every development. I combine Python and PostgreSQL with field work on live deployments, which lets me solve incidents end to end.",
+    stat1_v:      "2 years",
+    stat1_l:      "Backend in production",
+    stat2_v:      "1 year",
+    stat2_l:      "As technical lead",
+    stat3_v:      "On-site",
+    stat3_l:      "Customer deployments",
     exp1_role:    "Python Backend Developer",
+    exp1_badge:   "Technical lead",
     exp1_date:    "Sep 2024 – Present · Valencia",
-    exp1_b1:      "Developed drivers for electronic devices in payment systems.",
-    exp1_b2:      "Implemented and integrated payment gateways in PayWay.",
-    exp1_b3:      "On-site deployment and commissioning of fuel stations.",
-    exp1_b4:      "Built backend services with Python.",
-    exp1_b5:      "Maintained systems connected to PostgreSQL databases.",
-    exp1_b6:      "Bridged hardware and software teams to ensure reliable communication.",
+    exp1_b1:      "Technical lead of the system for the past year, with a team reporting to me: I review the code and decide the approach and architecture for each development.",
+    exp1_b2:      "Designed and built Python drivers for electronic payment devices (POS terminals, card readers, fuel dispensers) integrated into the PayWay system.",
+    exp1_b3:      "Integrated banking payment gateways, handling communication protocols and error cases in real transactions.",
+    exp1_b4:      "Deployed and rolled out PayWay at fuel stations, ensuring commissioning and on-site incident resolution.",
+    exp1_b5:      "Modelled and maintained PostgreSQL databases for transaction traceability and hardware configuration.",
+    exp1_b6:      "Worked directly with hardware and support teams to guarantee reliable communication between physical devices and the backend.",
+    tag_gateways: "Payment gateways",
+    edu_title:    "Education",
+    edu1_name:    "Higher Diploma in Web Application Development (DAW)",
+    edu1_meta:    "Completed in 2024",
+    lang_title:   "Languages",
+    lang_es:      "Spanish",
+    lang_es_lvl:  "Native",
+    lang_en:      "English",
+    lang_en_lvl:  "Conversational (B1/B2)",
     proj_label:   "Featured work",
     proj_title:   "Projects",
     proj1_desc:   "Payment system for fuel stations. Integrates automatic billing hardware, device drivers, and payment gateways. Role: backend development, integration, and on-site technical support.",
